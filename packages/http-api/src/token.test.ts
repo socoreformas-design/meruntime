@@ -46,7 +46,8 @@ test("el archivo tiene permisos solo para el usuario actual", () => {
     const who = execFileSync(whoami, ["/user", "/fo", "csv", "/nh"], { encoding: "utf-8", windowsHide: true });
     const sid = who.match(/S-1-(?:\d+-)+\d+/)?.[0];
     assert.ok(sid);
-    const script = "(Get-Acl -LiteralPath $env:MERUNTIME_TEST_TOKEN_PATH).Access | ForEach-Object { $_.IdentityReference.Translate([System.Security.Principal.SecurityIdentifier]).Value } | Sort-Object -Unique";
+    // Usa .NET directamente: en algunos entornos (CI de GitHub) Windows PowerShell no puede autocargar Get-Acl.
+    const script = "(New-Object System.Security.AccessControl.FileSecurity($env:MERUNTIME_TEST_TOKEN_PATH, 'Access')).GetAccessRules($true, $true, [System.Security.Principal.SecurityIdentifier]) | ForEach-Object { $_.IdentityReference.Value } | Sort-Object -Unique";
     const accessSids = execFileSync("powershell.exe", ["-NoLogo", "-NoProfile", "-NonInteractive", "-Command", script], {
         encoding: "utf-8",
         env: { ...process.env, MERUNTIME_TEST_TOKEN_PATH: getApiTokenPath() },
