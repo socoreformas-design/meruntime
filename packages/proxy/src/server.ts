@@ -48,7 +48,7 @@ function describeView(view: RequestView, intent: Intent): ToolResult {
 server.registerTool(
     "http_request",
     {
-        description: "Realiza una petición HTTP tras pasar por el semáforo de Me Runtime.",
+        description: "Makes an HTTP request after it passes through Me Runtime (GREEN runs, YELLOW waits for human approval, RED is blocked).",
         inputSchema: {
             method: z.enum(["GET", "POST", "PUT", "PATCH", "DELETE"]),
             url: z.string(),
@@ -64,7 +64,7 @@ server.registerTool(
             return { content: [{ type: "text", text: "MERUNTIME_ERROR INVALID_REQUEST url must be an absolute URL." }], isError: true };
         }
         try {
-            // YELLOW bloquea hasta decisión humana o expiración; stdout es del protocolo MCP, el id va a stderr.
+            // YELLOW blocks until a human decides or the request expires; stdout belongs to the MCP protocol, the id goes to stderr.
             const view = await submitRequest(
                 { intent, request: { method, url, body }, idempotencyKey: idempotency_key },
                 { onPending: (pending) => console.error(`MERUNTIME_PENDING ${pending.requestId} expires=${pending.expiresAt} (meruntime approve ${pending.requestId} | meruntime deny ${pending.requestId})`) },
@@ -80,7 +80,7 @@ server.registerTool(
 server.registerTool(
     "payment_transfer",
     {
-        description: "Solicita una transferencia bancaria. Pasa por el semáforo de Me Runtime; puede quedar a la espera de aprobación humana.",
+        description: "Requests a transfer to the local test bank (this beta has no real bank adapter). It passes through Me Runtime and may wait for human approval (YELLOW) or be blocked (RED).",
         inputSchema: {
             iban: z.string().min(1).max(42),
             amountEur: z.number().positive().finite(),
