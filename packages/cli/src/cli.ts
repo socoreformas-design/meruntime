@@ -23,12 +23,12 @@ Usage: meruntime <command> [options]
 Commands:
   init [--force]            Create ~/.meruntime (mandate.json, secrets.json, kill.json) and print MCP config
   ui [--no-open] [--port N] Open the desktop interface: status, pending requests, approve/deny, audit, kill switch
-    serve [--port N]          Start the local HTTP evaluation API on 127.0.0.1 (default port 4319)
-    token rotate              Rotate the local HTTP API token
+  serve [--port N]          Start the local HTTP evaluation API on 127.0.0.1 (default port 4319)
+  token rotate              Rotate the local HTTP API token
   connect --list | <client> [--remove]  Add or remove Me Runtime in Claude Desktop, Cursor or VS Code (with a backup)
   doctor                    Check Node, mandate.json, secrets.json and kill.json
   mcp                       Start the MCP server on stdio
-    hook claude               Gate Claude Code terminal commands through local Me Runtime
+  hook claude               Gate Claude Code terminal commands through local Me Runtime
   pending                   List requests waiting for approval
   approve <requestId>       Approve a pending request (re-evaluated, executed at most once)
   deny <requestId>          Deny a pending request
