@@ -26,3 +26,10 @@ jobs:
       - name: Build Windows installer
         if: runner.os == 'Windows' && matrix.node == 20
         run: npm run build:windows
+      - name: Upload Windows installer
+        if: runner.os == 'Windows' && matrix.node == 20
+        uses: actions/upload-artifact@v7
+        with:
+          name: MeRuntime-Setup-0.0.5-win-x64
+          path: dist/windows/MeRuntime-Setup-0.0.5-win-x64.exe
+          if-no-files-found: error
