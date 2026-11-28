@@ -18,9 +18,10 @@ It includes a kill switch, per-transaction and daily spend limits, quiet hours, 
 ## Beta status
 
 - Free beta **0.0.5** for Windows, macOS and Linux.
-- Downloads: https://meruntime.com/es/developers.html (Windows `.exe`, plus an npm `.tgz` for all platforms; it is not published on the npm registry).
+- Downloads: https://meruntime.com/developers.html (Windows `.exe`, plus an npm `.tgz` for all platforms; it is not published on the npm registry).
 - The Windows installer is **not code-signed** yet, so SmartScreen will warn you.
 - Expect breaking changes before 1.0.
+- **Do not give your agent a terminal under the same operating-system user as Me Runtime.** An agent with a shell under your account can run `meruntime approve`, edit `mandate.json` or read `secrets.json`. Me Runtime only protects the actions that go through it (see [Security](#security-where-the-secrets-live)).
 
 ## Version 0.0.5
 
@@ -74,7 +75,7 @@ meruntime doctor
 meruntime connect vscode
 ```
 
-Use `meruntime connect claude` or `meruntime connect cursor` for those clients. Restart the client after connecting. In PowerShell, use `meruntime.cmd` for each command (for example, `meruntime.cmd init` and `meruntime.cmd connect vscode`).
+Use `meruntime connect claude-desktop` or `meruntime connect cursor` for those clients (`meruntime connect --list` shows what is detected). Restart the client after connecting. In PowerShell, use `meruntime.cmd` for each command (for example, `meruntime.cmd init` and `meruntime.cmd connect vscode`).
 
 `init` creates a local policy, `doctor` checks the setup, and `connect` configures the selected MCP client. The policy decides which actions run, require human approval, or are blocked. Run `meruntime ui` to open the local approval interface.
 

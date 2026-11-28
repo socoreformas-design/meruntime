@@ -41,6 +41,8 @@ Me Runtime solo protege las acciones que pasan por él; no controla acciones rea
 
 Beta gratuita **0.0.5** para Windows, macOS y Linux. Descargas: https://meruntime.com/es/developers.html. El instalador de Windows aún no está firmado.
 
+**No des a tu agente un terminal bajo el mismo usuario del sistema operativo que Me Runtime.** Un agente con una shell bajo tu cuenta puede ejecutar `meruntime approve`, editar `mandate.json` o leer `secrets.json`. Me Runtime solo protege las acciones que pasan por él.
+
 ## Instalación
 
 Hay dos opciones de instalación:
@@ -62,7 +64,7 @@ meruntime doctor
 meruntime connect vscode
 ```
 
-Para esos clientes, usa `meruntime connect claude` o `meruntime connect cursor`. Reinicia el cliente después de conectarlo. En PowerShell, usa `meruntime.cmd` en cada comando (por ejemplo, `meruntime.cmd init` y `meruntime.cmd connect vscode`).
+Para esos clientes, usa `meruntime connect claude-desktop` o `meruntime connect cursor` (`meruntime connect --list` muestra qué clientes se detectan). Reinicia el cliente después de conectarlo. En PowerShell, usa `meruntime.cmd` en cada comando (por ejemplo, `meruntime.cmd init` y `meruntime.cmd connect vscode`).
 
 `init` crea una política local, `doctor` comprueba la configuración y `connect` configura el cliente MCP elegido. La política decide qué acciones se ejecutan, requieren aprobación humana o se bloquean. Ejecuta `meruntime ui` para abrir la interfaz local de aprobación.
 
