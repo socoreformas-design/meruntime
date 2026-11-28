@@ -115,7 +115,7 @@ export function listClients(ctx: ClientContext = defaultContext()): ClientStatus
 export function connectClient(id: ClientId, ctx: ClientContext = defaultContext()): ConnectResult {
     const spec = SPECS[id];
     const path = spec.path(ctx);
-    if (!existsSync(dirname(path))) throw new ClientError(`${spec.name} was not detected on this computer.`);
+    if (!existsSync(dirname(path))) throw new ClientError(`${spec.name} was not detected on this computer. To configure it manually, run \`meruntime init\` and paste the MCP configuration it prints into your client's settings.`);
 
     const { data, existed } = readConfig(path);
     const servers = serversOf(data, spec);
