@@ -90,7 +90,7 @@ meruntime fakebank
 meruntime demo iban
 ```
 
-Use `meruntime demo iban --manual` to deny the pending request yourself in a third terminal with `meruntime deny <requestId>`. The demo does not read or act on real email and does not connect to a real bank. Me Runtime only protects actions routed through its MCP server, CLI or local HTTP API; it cannot stop an agent from using other tools it has been given.
+The demo prints in English by default; use `--lang es` (or set `MERUNTIME_LANG=es`) for Spanish output. Use `meruntime demo iban --manual` to deny the pending request yourself in a third terminal with `meruntime deny <requestId>`. The demo does not read or act on real email and does not connect to a real bank. Me Runtime only protects actions routed through its MCP server, CLI or local HTTP API; it cannot stop an agent from using other tools it has been given.
 
 ## Desktop interface
 
