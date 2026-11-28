@@ -36,7 +36,7 @@ Commands:
   kill on|off|status        Emergency switch: while on, every request is denied
   audit [--last N]          Show the last audit events (default 20)
   fakebank                  Start the local test bank (127.0.0.1:4318)
-  demo iban                 Run the "email with a new IBAN" demo (needs fakebank; --manual to deny yourself)
+  demo iban                 Run the "email with a new IBAN" demo (needs fakebank; --manual to deny yourself; --lang en|es)
 
 Options:
   --version, -v             Print the version
@@ -87,7 +87,7 @@ async function main(argv: string[]): Promise<number | typeof KEEP_RUNNING> {
             return KEEP_RUNNING;
         case "demo":
             if (rest[0] !== "iban") {
-                console.error("Usage: meruntime demo iban [--manual]");
+                console.error("Usage: meruntime demo iban [--manual] [--lang en|es]");
                 return 1;
             }
             await import("./demoIban.js");
